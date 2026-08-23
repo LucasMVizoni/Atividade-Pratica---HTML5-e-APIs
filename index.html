@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevWeb</title>
+</head>
+<body>
+    <header>
+        <h1>Um pouco sobre Desenvolvimento Web</h1>
+        <p>Sua história e aplicações</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#historia">História</a></li>
+            <li><a href="#HTML5">HTML5</a></li>
+            <li><a href="#ferramentas">Ferramentas</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!--Um resuminho sobre DevWeb-->
+        <section id="historia">
+            <h2>Um breve resumo sobre a história de Desenvolvimento Web</h2>
+            <article>
+                <p>
+                    O desenvolvimento web começou nos anos 1990 com páginas simples em texto estático e HTML básico criadas por Tim Berners-Lee. <br> Nos anos 2000, a chegada do Web 2.0 trouxe interatividade com JavaScript, CSS avançado e redes sociais. Hoje, a área usa frameworks <br> modernos, inteligência artificial e aplicativos em nuvem velozes.
+                </p>
+
+                <figure>
+                    <img src="https://www.elogicsoft.com/wp-content/uploads/2012/03/Web2.0_template_design_web_design_web-development_in_php_mysql_wordpress.png" 
+                    alt="Imagem de logos de sites em um circulo com web 2.0 no meio"
+                    width="300" height="250">
+                    <figcaption>web 2.0 e sites da epoca</figcaption>
+                </figure>
+            </article>
+        </section>
+
+        <!--HTML5 e APIs-->
+        <section id="HTML5">
+            <h2>O que é HTML5?</h2>
+            <p>O HTML5 é a quinta e mais recente versão da linguagem de marcação usada para estruturar e exibir conteúdos na internet, como textos, imagens e vídeos. <br> Ele trouxe um código mais semântico e suporte nativo a mídias, dispensando o uso de plugins externos para rodar áudios e animações em páginas web.</p>
+
+            <!--Usei Canva e Geolocation-->
+            <figure>
+                <h4>Exemplo de Canvas API</h4>
+                <canvas id="bolinhasCanvas" width="300" height="300" style="background:#999; border:2px solid #fff;"></canvas>
+                <figcaption>
+                    Animação de bolinhas coloridas saltando
+                </figcaption>
+            </figure>
+
+            <h4>Exemplo de Geolocation API</h4>
+            <p>Clique no botão para obter sua localização</p>
+            <button onclick="MostrarLocalizacao()">Clique Aqui!</button>
+            <p id="localizacao"></p>
+
+        </section>
+
+        <!--Uma tabela de ferramentas usadas desenvolvimento web-->
+        <section id="ferramentas">
+            <h2>Ferramentas</h2>
+            <table border="1">
+                <caption>Ferramentas muito usadas em Desenvolvimento Web</caption>
+                <thead>
+                    <tr>
+                        <th>Programa</th>
+                        <th>Uso</th>
+                        <th>Links</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Visual Studio Code</td>
+                        <td>Editor de Código</td>
+                        <td><a href="http://code.visualstudio.com/">VSCode</a></td>
+                    </tr>
+                    <tr>
+                        <td>GitHub</td>
+                        <td>Controle de Versão</td>
+                        <td><a href="http://github.com">GitHub</a></td>
+                    </tr>
+                    <tr>
+                        <td>React</td>
+                        <td>Front-End (interface)</td>
+                        <td><a href="https://react.dev/">React</a></td>
+                    </tr>
+                    <tr>
+                        <td>Node.js</td>
+                        <td>Back-End (servidor)</td>
+                        <td><a href="https://nodejs.org/pt-br">Node.js</a></td>
+                    </tr>
+                    <tr>
+                        <td>Docker</td>
+                        <td>Organização e Infraestrutura</td>
+                        <td><a href="https://www.docker.com/">Docker</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Aprendendo HTML5</p>
+        <p><a href="sobre.html">Sobre o site</a></p>
+    </footer>
+
+    <!--Bolinhas coloridas saltando pelas paredes usando Canva API-->
+    <script>
+        const canvas = document.getElementById("bolinhasCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const bolinhas = Array.from({ length: 15 }, () => ({
+            x: Math.random() * 260 + 20,
+            y: Math.random() * 260 + 20,
+            vx: (Math.random() - 0.5) * 4,
+            vy: (Math.random() - 0.5) * 4,
+            raio: Math.random() * 8 + 6,
+            cor: `hsl(${Math.random() * 360}, 100%, 60%)`
+            }));
+
+            function atualizar() {
+            ctx.clearRect(0, 0, 300, 300);
+                    
+            bolinhas.forEach(b => {
+                b.x += b.vx;
+                b.y += b.vy;
+
+                if (b.x - b.raio < 0 || b.x + b.raio > 300) b.vx *= -1;
+                if (b.y - b.raio < 0 || b.y + b.raio > 300) b.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.raio, 0, Math.PI * 2);
+                ctx.fillStyle = b.cor;
+                ctx.fill();
+                ctx.closePath();
+            });
+
+            requestAnimationFrame(atualizar);
+        }
+
+        atualizar();
+    </script>
+
+    <!--Pega a localização do dispositivo-->
+    <script>
+        function MostrarLocalizacao() {
+            const resultado = document.getElementById("localizacao");
+            if(navigator.geolocation) {
+
+                resultado.innerHTML = "Obtendo localização . . .";
+
+                navigator.geolocation.getCurrentPosition(function (posicao) {
+                    const latitude = posicao.coords.latitude;
+                    const longitude = posicao.coords.longitude;
+
+                    resultado.innerHTML = 
+                    "Latitude: " + latitude.toFixed(2) +
+                    "<br>Longitude: " + longitude.toFixed(2);
+                });
+            } else {
+                resultado.innerHTML = "Geolocalização não suportada pelo navegador.";
+            }
+        }
+    </script>
+</body>
+</html>
